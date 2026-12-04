@@ -23,6 +23,15 @@ config_file <- system.file(
 
 model_config <- readRDS(config_file)
 
+# Load trained model
+model_file <- system.file(
+  "extdata",
+  "Heart_Disease_RF_Final_Model.rds",
+  package = "HeartDiseaseRF"
+)
+
+model <- readRDS(model_file)
+
 
 ############################################################
 # Test 1: Successful prediction
@@ -45,38 +54,38 @@ test_that("prediction works with valid input data", {
 # Test 2: Correct output columns
 ############################################################
 
-test_that("prediction returns the correct output columns", {
+test_that("prediction returns only predicted classes", {
 
   result <- predict_heart_disease(example_data)
 
   expect_named(
     result,
-    c("Predicted_Class", "Probability_HeartDisease")
+    "Predicted_Class"
+  )
+
+  expect_type(
+    result$Predicted_Class,
+    "character"
   )
 })
 
-
 ############################################################
-# Test 3: Probabilities are within valid range
+# Test 3: Valid predicted class labels
 ############################################################
 
-test_that("predicted probabilities are between zero and one", {
+test_that("predicted classes contain valid labels", {
 
   result <- predict_heart_disease(example_data)
 
-  expect_true(
-    all(is.finite(result$Probability_HeartDisease))
+  valid_classes <- c(
+    model_config$positive_class,
+    model_config$negative_class
   )
 
   expect_true(
-    all(result$Probability_HeartDisease >= 0)
-  )
-
-  expect_true(
-    all(result$Probability_HeartDisease <= 1)
+    all(result$Predicted_Class %in% valid_classes)
   )
 })
-
 
 ############################################################
 # Test 4: Classification follows the saved threshold
@@ -86,8 +95,37 @@ test_that("predicted classes follow the configured threshold", {
 
   result <- predict_heart_disease(example_data)
 
+  x <- example_data[
+    , model_config$selected_features,
+    drop = FALSE
+  ]
+
+  for (nm in model_config$selected_features) {
+
+    if (nm %in% names(model_config$factor_levels)) {
+
+      x[[nm]] <- factor(
+        trimws(as.character(x[[nm]])),
+        levels = model_config$factor_levels[[nm]]
+      )
+
+    } else {
+
+      x[[nm]] <- as.numeric(x[[nm]])
+
+    }
+  }
+
+  probability <- as.numeric(
+    stats::predict(
+      model,
+      newdata = x,
+      type = "prob"
+    )[, model_config$positive_class]
+  )
+
   expected_class <- ifelse(
-    result$Probability_HeartDisease >= model_config$threshold,
+    probability >= model_config$threshold,
     model_config$positive_class,
     model_config$negative_class
   )
@@ -189,6 +227,18 @@ test_that("empty input data produces an error", {
 
   expect_error(
     predict_heart_disease(empty_data),
+    "non-empty data.frame"
+  )
+})
+
+############################################################
+# Test 10: Non-data.frame input
+############################################################
+
+test_that("non-data.frame input produces an error", {
+
+  expect_error(
+    predict_heart_disease(as.matrix(example_data)),
     "non-empty data.frame"
   )
 })

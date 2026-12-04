@@ -12,15 +12,9 @@ required input features. Column names must match those
 specified in the model configuration.}
 }
 \value{
-A data frame containing two columns:
-\describe{
-\item{Predicted_Class}{
-The predicted heart disease classification.
-}
-\item{Probability_HeartDisease}{
-The predicted probability of heart disease.
-}
-}
+A data frame containing one column:
+\code{Predicted_Class}, which contains the predicted
+heart disease classification for each observation.
 }
 \description{
 Predicts heart disease using the trained six-feature

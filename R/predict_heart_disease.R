@@ -21,15 +21,9 @@
 #' Predictions are classified using the probability threshold
 #' stored in the model configuration.
 #'
-#' @return A data frame containing two columns:
-#' \describe{
-#'   \item{Predicted_Class}{
-#'     The predicted heart disease classification.
-#'   }
-#'   \item{Probability_HeartDisease}{
-#'     The predicted probability of heart disease.
-#'   }
-#' }
+#' @return A data frame containing one column:
+#'   `Predicted_Class`, which contains the predicted
+#'   heart disease classification for each observation.
 #'
 #' @examples
 #' # Load the bundled example dataset
@@ -154,7 +148,6 @@ predict_heart_disease <- function(newdata) {
   )
 
   data.frame(
-    Predicted_Class = prediction,
-    Probability_HeartDisease = probability
+    Predicted_Class = prediction
   )
 }
