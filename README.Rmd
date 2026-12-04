@@ -74,6 +74,8 @@ The package includes a sample dataset containing 200 observations and the six re
 Load the example dataset:
 
 ```r
+library(HeartDiseaseRF)
+
 example_file <- system.file(
   "extdata",
   "Heart_Disease_6_Feature_Example_200.csv",

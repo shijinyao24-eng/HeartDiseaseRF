@@ -77,6 +77,8 @@ the six required features.
 Load the example dataset:
 
 ``` r
+library(HeartDiseaseRF)
+
 example_file <- system.file(
   "extdata",
   "Heart_Disease_6_Feature_Example_200.csv",
