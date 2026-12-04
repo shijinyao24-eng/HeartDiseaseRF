@@ -1,0 +1,14 @@
+Package: HeartDiseaseRF
+Title: Random Forest Prediction of Heart Disease
+Version: 0.1.0
+Authors@R: person("Shijin", "Yao", email = "Shijin.Yao24@student.xjtlu.edu.cn", role = c("aut", "cre"))
+Description: Provides a six-feature random forest model for heart disease prediction. Includes a prediction function that returns predicted class labels and estimated heart disease probabilities.
+License: GPL-3
+Encoding: UTF-8
+Imports:
+    randomForest
+Config/roxygen2/version: 8.0.0
+Roxygen: list(markdown = TRUE)
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
