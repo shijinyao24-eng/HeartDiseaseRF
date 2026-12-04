@@ -8,9 +8,9 @@ HeartDiseaseRF
 HeartDiseaseRF is an R package developed for heart disease prediction
 using a Random Forest classification model.
 
-The package provides a simple prediction function that allows users to
-input patient-related features and obtain predicted heart disease
-classifications together with estimated probabilities.
+The package provides a simple prediction function that accepts a data
+frame containing patient-related features and returns predicted heart
+disease classifications.
 
 The main objective is to make the trained machine learning model
 accessible through a reusable and easy-to-use R function.
@@ -105,16 +105,17 @@ six required features.
 
 ## 6. Output Description
 
-The `predict_heart_disease()` function returns a data frame with two
-columns.
+The `predict_heart_disease()` function returns a data frame containing
+one column.
 
-| Output | Description |
-|----|----|
+| Output          | Description                                           |
+|-----------------|-------------------------------------------------------|
 | Predicted_Class | Predicted classification: Heart Disease or No Disease |
-| Probability_HeartDisease | Estimated probability of heart disease |
 
 The classification is determined using the model’s predefined
-probability threshold of 0.5628.
+probability threshold of 0.5628. The predicted probability is used
+internally to determine the classification and is not included in the
+returned output.
 
 ## 7. Model Performance
 
