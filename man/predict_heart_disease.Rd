@@ -7,9 +7,19 @@
 predict_heart_disease(newdata)
 }
 \arguments{
-\item{newdata}{A non-empty data frame containing the six
-required input features. Column names must match those
-specified in the model configuration.}
+\item{newdata}{A non-empty data frame containing the six required
+input features:
+\describe{
+\item{Sex}{Categorical: F or M.}
+\item{ChestPainType}{Categorical: ASY, ATA, NAP, or TA.}
+\item{MaxHR}{Numeric, finite values.}
+\item{ExerciseAngina}{Categorical: N or Y.}
+\item{Oldpeak}{Numeric, finite values.}
+\item{ST_Slope}{Categorical: Down, Flat, or Up.}
+}
+All six columns must be present. Categorical values must match
+the accepted values listed above. Numeric values must be
+non-missing and finite. Additional columns are ignored.}
 }
 \value{
 A data frame containing one column:
