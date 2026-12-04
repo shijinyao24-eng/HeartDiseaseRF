@@ -1,8 +1,6 @@
 HeartDiseaseRF
 ================
 
-# HeartDiseaseRF
-
 ## 1. Project Overview
 
 HeartDiseaseRF is an R package developed for heart disease prediction
@@ -106,16 +104,15 @@ six required features.
 ## 6. Output Description
 
 The `predict_heart_disease()` function returns a data frame containing
-one column.
+one column:
 
 | Output          | Description                                           |
 |-----------------|-------------------------------------------------------|
 | Predicted_Class | Predicted classification: Heart Disease or No Disease |
 
 The classification is determined using the model’s predefined
-probability threshold of 0.5628. The predicted probability is used
-internally to determine the classification and is not included in the
-returned output.
+probability threshold of 0.5628. The prediction function returns
+classification labels rather than probability estimates.
 
 ## 7. Model Performance
 
