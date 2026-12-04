@@ -1,3 +1,6 @@
+HeartDiseaseRF
+================
+
 # HeartDiseaseRF
 
 ## 1. Project Overview
@@ -24,7 +27,8 @@ selected features:
 - Oldpeak
 - ST_Slope
 
-The six features were selected using Random Forest-based Recursive Feature Elimination (RF-RFE).
+The six features were selected using Random Forest-based Recursive
+Feature Elimination (RF-RFE).
 
 The model consists of 500 decision trees.
 
@@ -42,17 +46,8 @@ The package can be installed directly from GitHub using `remotes`.
 install.packages("remotes")
 
 remotes::install_github(
-  "YOUR_GITHUB_USERNAME/HeartDiseaseRF"
+  "shijinyao24-eng/HeartDiseaseRF"
 )
-```
-
-Replace `YOUR_GITHUB_USERNAME` with the actual GitHub username after the
-repository has been created.
-
-Load the package:
-
-``` r
-library(HeartDiseaseRF)
 ```
 
 ## 4. Required Input Features
